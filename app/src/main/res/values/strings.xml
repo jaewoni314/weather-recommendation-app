@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">날씨 코디</string>
+    <string name="widget_description">현재 날씨와 오늘의 코디 추천</string>
+</resources>
