@@ -252,14 +252,14 @@ app/src/main/java/com/example/project
 
 ### 2. OpenWeatherMap API 키 설정
 [OpenWeatherMap](https://home.openweathermap.org/api_keys)에서 무료 API 키를 발급받은 뒤,
-`app/src/main/java/com/example/project/data/WeatherApi.kt`의 `API_KEY` 값을 본인 키로 바꿉니다.
+프로젝트 루트의 `local.properties`에 아래 한 줄을 추가합니다.
 
-```kotlin
-companion object {
-    const val API_KEY = "YOUR_OPENWEATHERMAP_API_KEY"
-    ...
-}
+```properties
+OPENWEATHER_API_KEY=발급받은_API_키
 ```
+
+빌드할 때 이 값이 `BuildConfig.OPENWEATHER_API_KEY`로 주입되어 `WeatherApi`에서 사용됩니다.
+`local.properties`는 `.gitignore`에 포함되어 있어 **API 키가 GitHub에 올라가지 않습니다.**
 
 ### 3. 빌드 & 실행
 ```bash
@@ -282,7 +282,6 @@ cd weather-recommendation-app
 
 - [ ] 설정한 시간에 실제 코디 푸시 알림 발송 (WorkManager / AlarmManager)
 - [ ] 온도 단위(°F) 설정을 전체 화면에 반영
-- [ ] API 키를 `local.properties` + `BuildConfig`로 분리
 - [ ] 사용자 성향(추위를 많이 탐/더위를 많이 탐)에 따른 추천 보정
 
 ---

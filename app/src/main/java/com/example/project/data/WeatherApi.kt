@@ -1,5 +1,6 @@
 package com.example.project.data
 
+import com.example.project.BuildConfig
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -27,8 +28,8 @@ interface WeatherApi {
     ): ForecastResponse
 
     companion object {
-        // 👇👇👇 여기에 본인의 OpenWeatherMap API 키를 입력하세요! 👇👇👇
-        const val API_KEY = "e0dd535c03d09e17c762730bd953e053"
+        // API 키는 local.properties의 OPENWEATHER_API_KEY 값에서 빌드 시 주입됩니다.
+        val API_KEY: String = BuildConfig.OPENWEATHER_API_KEY
 
         fun create(): WeatherApi {
             val logging = HttpLoggingInterceptor().apply {
