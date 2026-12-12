@@ -26,7 +26,7 @@
             </intent-filter>
         </activity>
 
-        <!-- ✅ 날씨 위젯 -->
+        <!-- 날씨 위젯 -->
         <receiver
             android:name=".WeatherWidgetProvider"
             android:exported="true"

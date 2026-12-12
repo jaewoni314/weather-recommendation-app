@@ -6,19 +6,17 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <!-- 위치 (상단 좌측) -->
     <TextView
         android:id="@+id/widget_location"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="📍 위치 정보"
-        android:textColor="#E0FFFFFF"
-        android:textSize="10sp"
-        android:textStyle="bold"
+        android:gravity="center"
+        android:ellipsize="end"
         android:maxLines="1"
-        android:ellipsize="end" />
+        android:text="위치 정보"
+        android:textColor="#5C6672"
+        android:textSize="12sp" />
 
-    <!-- 중앙 영역 (가운데 정렬) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -26,87 +24,85 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <!-- 이모지 + 온도 -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/widget_emoji"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="☀️"
-                android:textSize="26sp" />
+            <ImageView
+                android:id="@+id/widget_icon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_weather_sun" />
 
             <TextView
                 android:id="@+id/widget_temp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:includeFontPadding="false"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="--°"
-                android:textColor="#FFFFFF"
-                android:textSize="30sp"
-                android:textStyle="normal" />
+                android:textColor="#191F28"
+                android:textSize="38sp" />
         </LinearLayout>
 
-        <!-- 날씨 설명 -->
         <TextView
             android:id="@+id/widget_desc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
+            android:fontFamily="sans-serif-medium"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="-"
-            android:textColor="#FFFFFF"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:textColor="#191F28"
+            android:textSize="13sp" />
 
-        <!-- 최고/최저 온도 -->
         <TextView
             android:id="@+id/widget_temp_range"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="⬆--° ⬇--°"
-            android:textColor="#CCFFFFFF"
-            android:textSize="10sp" />
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="최고 --° · 최저 --°"
+            android:textColor="#5C6672"
+            android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- 하단 추천 영역 (2줄: 서브타이틀 + 스타일링팁) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/widget_chip_background"
         android:orientation="vertical"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="8dp">
 
         <TextView
             android:id="@+id/widget_codi_subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:text="따뜻한 날씨, 가볍게 입으세요"
-            android:textColor="#FFFFFF"
-            android:textSize="10sp"
-            android:textStyle="bold"
+            android:ellipsize="end"
             android:maxLines="1"
-            android:ellipsize="end" />
+            android:text="오늘의 옷차림"
+            android:textColor="#191F28"
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/widget_codi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:gravity="center"
-            android:text="💡 정보 로딩 중..."
-            android:textColor="#E0FFFFFF"
-            android:textSize="10sp"
+            android:ellipsize="end"
             android:maxLines="1"
-            android:ellipsize="end" />
+            android:text="불러오는 중"
+            android:textColor="#5C6672"
+            android:textSize="11sp" />
     </LinearLayout>
 
 </LinearLayout>

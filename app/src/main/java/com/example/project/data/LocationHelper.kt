@@ -254,7 +254,7 @@ object LocationHelper {
         return getFavorites(context).any { it.addressName == addressName }
     }
 
-    // ===== ✅ 새 기능: 위치 캐시 (위젯용) =====
+    // ===== 새 기능: 위치 캐시 (위젯용) =====
 
     private const val PREFS_LOCATION = "cached_location"
     private const val KEY_LAT = "last_lat"
@@ -271,7 +271,7 @@ object LocationHelper {
             .putString(KEY_LON, location.longitude.toString())
             .putString(KEY_NAME, location.addressName)
             .apply()
-        Log.d("LocationHelper", "💾 위치 캐시 저장: ${location.addressName}")
+        Log.d("LocationHelper", "위치 캐시 저장: ${location.addressName}")
     }
 
     /**
@@ -282,7 +282,7 @@ object LocationHelper {
         val lat = prefs.getString(KEY_LAT, null)?.toDoubleOrNull() ?: return null
         val lon = prefs.getString(KEY_LON, null)?.toDoubleOrNull() ?: return null
         val name = prefs.getString(KEY_NAME, null) ?: return null
-        Log.d("LocationHelper", "📂 위치 캐시 불러옴: $name")
+        Log.d("LocationHelper", "위치 캐시 불러옴: $name")
         return LocationData(lat, lon, name)
     }
 }
