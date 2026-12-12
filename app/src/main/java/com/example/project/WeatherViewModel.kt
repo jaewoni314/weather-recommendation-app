@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 
 data class WeatherUiState(
     val isLoading: Boolean = false,
+    val hasWeather: Boolean = false,
     val locationName: String = "위치 정보 없음",
     val currentTemp: Double = 0.0,
     val description: String = "-",
@@ -50,7 +51,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
             }
 
             LocationHelper.saveCachedLocation(context, location)
-            Log.d("WeatherViewModel", "✅ 위치 캐시 저장: ${location.addressName}")
+            Log.d("WeatherViewModel", "위치 캐시 저장: ${location.addressName}")
 
             fetchWeatherForLocation(location, isCustom = false)
         }
@@ -106,6 +107,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
                 _state.value = _state.value.copy(
                     isLoading = false,
+                    hasWeather = true,
                     locationName = location.addressName,
                     currentTemp = w.main.temp,
                     description = w.weather.firstOrNull()?.description ?: "-",

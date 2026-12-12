@@ -1,38 +1,51 @@
 package com.example.project.ui.theme
 
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
+/** 흰 바탕 + 옅은 회색 면. 색은 해(노랑)와 파랑 포인트에만 씁니다. */
 object AppColors {
-    val Primary = Color(0xFF6366F1)
-    val PrimaryLight = Color(0xFF818CF8)
-    val Accent = Color(0xFFEC4899)
-    val Background = Color(0xFFF8FAFC)
-    val CardBg = Color(0xFFFFFFFF)
-    val TextDark = Color(0xFF1E293B)
-    val TextGray = Color(0xFF64748B)
-    val TextLight = Color(0xFF94A3B8)
-    val Success = Color(0xFF10B981)
-    val Warning = Color(0xFFF59E0B)
-    val Info = Color(0xFF3B82F6)
+    val Background = Color(0xFFFFFFFF)
+    val Panel = Color(0xFFF3F5F7)
+    val Line = Color(0xFFE6E9ED)
+    val Curve = Color(0xFFB9C6D4)
+    val Ink = Color(0xFF191F28)
+    val Gray = Color(0xFF5C6672)
+    val Blue = Color(0xFF1F6FEB)
+    val Sun = Color(0xFFFFB822)
 }
 
-fun skyGradient(iconCode: String): Brush {
-    val (top, bottom) = when {
-        iconCode.startsWith("01") -> Pair(Color(0xFF60A5FA), Color(0xFFDBEAFE))
-        iconCode.startsWith("02") -> Pair(Color(0xFF7DD3FC), Color(0xFFE0F2FE))
-        iconCode.startsWith("03") || iconCode.startsWith("04") ->
-            Pair(Color(0xFF94A3B8), Color(0xFFE2E8F0))
-        iconCode.startsWith("09") || iconCode.startsWith("10") ->
-            Pair(Color(0xFF64748B), Color(0xFFCBD5E1))
-        iconCode.startsWith("11") -> Pair(Color(0xFF475569), Color(0xFF94A3B8))
-        iconCode.startsWith("13") -> Pair(Color(0xFFE0E7FF), Color(0xFFF1F5F9))
-        iconCode.startsWith("50") -> Pair(Color(0xFFCBD5E1), Color(0xFFE2E8F0))
-        else -> Pair(Color(0xFF818CF8), Color(0xFFE0E7FF))
-    }
-    return Brush.verticalGradient(listOf(top, bottom))
-}
-
-val darkCardGradient = Brush.linearGradient(
-    colors = listOf(Color(0xFF1E293B), Color(0xFF0F172A))
+// Material3 기본 색상표는 보라색 계열이라, 쓰이는 역할을 모두 직접 지정합니다.
+private val WearCastColors = lightColorScheme(
+    primary = AppColors.Blue,
+    onPrimary = Color.White,
+    primaryContainer = AppColors.Panel,
+    onPrimaryContainer = AppColors.Ink,
+    secondary = AppColors.Gray,
+    onSecondary = Color.White,
+    secondaryContainer = AppColors.Panel,
+    onSecondaryContainer = AppColors.Ink,
+    tertiary = AppColors.Blue,
+    onTertiary = Color.White,
+    tertiaryContainer = AppColors.Panel,
+    onTertiaryContainer = AppColors.Ink,
+    background = AppColors.Background,
+    onBackground = AppColors.Ink,
+    surface = AppColors.Background,
+    onSurface = AppColors.Ink,
+    surfaceVariant = AppColors.Panel,
+    onSurfaceVariant = AppColors.Gray,
+    surfaceTint = Color.White,
+    outline = Color(0xFF8A949F),
+    outlineVariant = AppColors.Line,
+    inversePrimary = Color(0xFF9CC2F8),
+    inverseSurface = AppColors.Ink,
+    inverseOnSurface = Color.White,
 )
+
+@Composable
+fun WearCastTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = WearCastColors, content = content)
+}

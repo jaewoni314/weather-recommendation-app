@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import com.example.project.data.LocationData
 import com.example.project.data.LocationHelper
 import com.example.project.data.WeatherRepository
+import com.example.project.ui.weatherArt
 import com.example.project.util.CodiRecommender
 import com.google.android.gms.location.LocationServices
 import kotlinx.coroutines.CoroutineScope
@@ -33,20 +34,20 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
-        Log.d("WeatherWidget", "🟢 onUpdate 호출됨, IDs=${appWidgetIds.toList()}")
+        Log.d("WeatherWidget", "onUpdate 호출됨, IDs=${appWidgetIds.toList()}")
         for (appWidgetId in appWidgetIds) {
             updateWidget(context, appWidgetManager, appWidgetId)
         }
     }
 
-    // ✅ 위젯 크기 변경 시 호출됨
+    // 위젯 크기 변경 시 호출됨
     override fun onAppWidgetOptionsChanged(
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
         newOptions: Bundle
     ) {
-        Log.d("WeatherWidget", "🔄 옵션 변경됨 (크기 변경)")
+        Log.d("WeatherWidget", "옵션 변경됨 (크기 변경)")
         updateWidget(context, appWidgetManager, appWidgetId)
     }
 
@@ -61,15 +62,15 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
         val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
 
-        Log.d("WeatherWidget", "📐 위젯 크기: ${minWidth}x${minHeight}")
+        Log.d("WeatherWidget", "위젯 크기: ${minWidth}x${minHeight}")
 
         // 가로가 세로보다 충분히 크면 가로형(3x2) 레이아웃 사용
         // 대략 한 셀당 70dp 기준
         return if (minWidth >= 220 && minHeight < 220) {
-            Log.d("WeatherWidget", "📐 → 3x2 가로형 레이아웃")
+            Log.d("WeatherWidget", "3x2 가로형 레이아웃")
             R.layout.widget_weather_3x2
         } else {
-            Log.d("WeatherWidget", "📐 → 2x2 기본 레이아웃")
+            Log.d("WeatherWidget", "2x2 기본 레이아웃")
             R.layout.widget_weather
         }
     }
@@ -83,20 +84,20 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         val views = RemoteViews(context.packageName, layoutId)
         setupClickIntent(context, views)
 
-        views.setTextViewText(R.id.widget_location, "📍 업데이트 중...")
-        views.setTextViewText(R.id.widget_emoji, "🌤️")
+        views.setTextViewText(R.id.widget_location, "업데이트 중...")
+        views.setImageViewResource(R.id.widget_icon, R.drawable.ic_weather_partly)
         views.setTextViewText(R.id.widget_temp, "--°")
         views.setTextViewText(R.id.widget_desc, "로딩 중")
         views.setTextViewText(R.id.widget_temp_range, "")
         views.setTextViewText(R.id.widget_codi_subtitle, "날씨 정보 가져오는 중")
-        views.setTextViewText(R.id.widget_codi, "💡 잠시만 기다려주세요")
+        views.setTextViewText(R.id.widget_codi, "잠시만 기다려주세요")
         appWidgetManager.updateAppWidget(appWidgetId, views)
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 fetchAndUpdate(context, appWidgetManager, appWidgetId, layoutId)
             } catch (e: Exception) {
-                Log.e("WeatherWidget", "❌ 예외 발생", e)
+                Log.e("WeatherWidget", "예외 발생", e)
                 showError(context, appWidgetManager, appWidgetId, layoutId, "오류")
             }
         }
@@ -111,7 +112,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         views.setOnClickPendingIntent(R.id.widget_location, pendingIntent)
-        views.setOnClickPendingIntent(R.id.widget_emoji, pendingIntent)
+        views.setOnClickPendingIntent(R.id.widget_icon, pendingIntent)
         views.setOnClickPendingIntent(R.id.widget_temp, pendingIntent)
         views.setOnClickPendingIntent(R.id.widget_desc, pendingIntent)
         views.setOnClickPendingIntent(R.id.widget_temp_range, pendingIntent)
@@ -123,14 +124,14 @@ class WeatherWidgetProvider : AppWidgetProvider() {
     private suspend fun getWidgetLocation(context: Context): LocationData? {
         val cached = LocationHelper.getCachedLocation(context)
         if (cached != null) {
-            Log.d("WeatherWidget", "✅ 캐시 위치 사용: ${cached.addressName}")
+            Log.d("WeatherWidget", "캐시 위치 사용: ${cached.addressName}")
             return cached
         }
 
-        Log.d("WeatherWidget", "⚠️ 캐시 위치 없음, GPS 시도")
+        Log.d("WeatherWidget", "캐시 위치 없음, GPS 시도")
 
         if (!hasLocationPermission(context)) {
-            Log.e("WeatherWidget", "❌ 위치 권한 없음")
+            Log.e("WeatherWidget", "위치 권한 없음")
             return null
         }
 
@@ -140,7 +141,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                 client.lastLocation
                     .addOnSuccessListener { location ->
                         if (location != null) {
-                            Log.d("WeatherWidget", "✅ GPS 위치 받음")
+                            Log.d("WeatherWidget", "GPS 위치 받음")
                             val address = getAddressFromCoordinates(
                                 context, location.latitude, location.longitude
                             )
@@ -150,12 +151,12 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                                 )
                             }
                         } else {
-                            Log.e("WeatherWidget", "❌ GPS lastLocation 이 null")
+                            Log.e("WeatherWidget", "GPS lastLocation 이 null")
                             if (cont.isActive) cont.resume(null)
                         }
                     }
                     .addOnFailureListener { e ->
-                        Log.e("WeatherWidget", "❌ GPS 실패", e)
+                        Log.e("WeatherWidget", "GPS 실패", e)
                         if (cont.isActive) cont.resume(null)
                     }
             }
@@ -209,12 +210,12 @@ class WeatherWidgetProvider : AppWidgetProvider() {
     ) {
         val location = getWidgetLocation(context)
         if (location == null) {
-            Log.e("WeatherWidget", "❌ 위치 못 받음 - 앱 실행 필요")
+            Log.e("WeatherWidget", "위치 못 받음 - 앱 실행 필요")
             showError(context, appWidgetManager, appWidgetId, layoutId, "앱 먼저 실행")
             return
         }
 
-        Log.d("WeatherWidget", "✅ 위치 OK: ${location.addressName}")
+        Log.d("WeatherWidget", "위치 OK: ${location.addressName}")
 
         val repository = WeatherRepository()
         val current = repository.getCurrentWeather(location.latitude, location.longitude)
@@ -222,7 +223,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
 
         current.fold(
             onSuccess = { weather ->
-                Log.d("WeatherWidget", "✅ 날씨 OK: ${weather.main.temp}°")
+                Log.d("WeatherWidget", "날씨 OK: ${weather.main.temp}°")
 
                 val forecastList = forecast.getOrNull()?.list ?: emptyList()
                 val next24h = forecastList.take(8)
@@ -244,15 +245,15 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                 val views = RemoteViews(context.packageName, layoutId)
                 setupClickIntent(context, views)
 
-                views.setTextViewText(R.id.widget_location, "📍 ${location.addressName}")
-                views.setTextViewText(R.id.widget_emoji, weatherEmoji(iconCode))
+                views.setTextViewText(R.id.widget_location, "${location.addressName}")
+                views.setImageViewResource(R.id.widget_icon, weatherArt(iconCode))
                 views.setTextViewText(R.id.widget_temp, "${temp}°")
                 views.setTextViewText(R.id.widget_desc, description)
-                views.setTextViewText(R.id.widget_temp_range, "⬆${realMax}° ⬇${realMin}°")
+                views.setTextViewText(R.id.widget_temp_range, "최고 ${realMax}° · 최저 ${realMin}°")
                 views.setTextViewText(R.id.widget_codi_subtitle, subtitle)
-                views.setTextViewText(R.id.widget_codi, "💡 $codiTip")
+                views.setTextViewText(R.id.widget_codi, "$codiTip")
 
-                // ✅ 3x2 레이아웃 전용 필드 (있을 때만 설정 → 2x2 일 때는 무시됨)
+                // 3x2 레이아웃 전용 필드 (있을 때만 설정 → 2x2 일 때는 무시됨)
                 if (layoutId == R.layout.widget_weather_3x2) {
                     views.setTextViewText(R.id.widget_humidity, "${humidity}%")
                     views.setTextViewText(R.id.widget_rain, "${rainProb}%")
@@ -262,7 +263,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             },
             onFailure = { e ->
-                Log.e("WeatherWidget", "❌ 날씨 API 실패", e)
+                Log.e("WeatherWidget", "날씨 API 실패", e)
                 showError(context, appWidgetManager, appWidgetId, layoutId, "API 오류")
             }
         )
@@ -278,13 +279,13 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         val views = RemoteViews(context.packageName, layoutId)
         setupClickIntent(context, views)
 
-        views.setTextViewText(R.id.widget_location, "📍 $message")
-        views.setTextViewText(R.id.widget_emoji, "⚠️")
+        views.setTextViewText(R.id.widget_location, "$message")
+        views.setImageViewResource(R.id.widget_icon, R.drawable.ic_weather_cloud)
         views.setTextViewText(R.id.widget_temp, "--°")
         views.setTextViewText(R.id.widget_desc, "확인 필요")
         views.setTextViewText(R.id.widget_temp_range, "")
         views.setTextViewText(R.id.widget_codi_subtitle, "위젯 새로고침 필요")
-        views.setTextViewText(R.id.widget_codi, "💡 앱을 열어주세요")
+        views.setTextViewText(R.id.widget_codi, "앱을 열어주세요")
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 
@@ -295,16 +296,5 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         temp < 23 -> "활동하기 좋은 날씨예요"
         temp < 28 -> "따뜻한 날씨, 가볍게 입으세요"
         else -> "더운 날씨, 시원하게 입으세요"
-    }
-
-    private fun weatherEmoji(icon: String): String = when {
-        icon.startsWith("01") -> "☀️"
-        icon.startsWith("02") -> "⛅"
-        icon.startsWith("03") || icon.startsWith("04") -> "☁️"
-        icon.startsWith("09") || icon.startsWith("10") -> "🌧️"
-        icon.startsWith("11") -> "⛈️"
-        icon.startsWith("13") -> "❄️"
-        icon.startsWith("50") -> "🌫️"
-        else -> "🌡️"
     }
 }
